@@ -1,0 +1,222 @@
+
+.audioPlayer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 240px;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(280px, 1.5fr) minmax(130px, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-height: 105px;
+  padding: 14px 28px;
+  background: #172b20;
+  border-top: 1px solid rgba(192, 220, 185, 0.2);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.2);
+  color: #f2f7ef;
+}
+
+.audioPlayer audio {
+  display: none;
+}
+
+.trackInformation {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.cover {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trackText {
+  min-width: 0;
+}
+
+.trackText h3 {
+  overflow: hidden;
+  margin: 0 0 5px;
+  color: #f3f8ee;
+  font-size: 13px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trackText p {
+  margin: 0;
+  color: #b5c8b6;
+  font-size: 12px;
+}
+
+.playerControls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+}
+
+.controlButtons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+}
+
+.controlButtons button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: #d8e7d5;
+  cursor: pointer;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.controlButtons button:hover {
+  color: #a9d49b;
+  transform: scale(1.08);
+}
+
+.controlButtons button span {
+  position: absolute;
+  font-size: 8px;
+  font-weight: 750;
+}
+
+.controlButtons .playButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #a8ce99;
+  color: #193321;
+}
+
+.controlButtons .playButton:hover {
+  background: #c3e4b5;
+  color: #193321;
+}
+
+.progressContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.progressContainer span {
+  flex-shrink: 0;
+  color: #b9cbb8;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressContainer input {
+  flex: 1;
+  width: 100%;
+  height: 4px;
+  border-radius: 5px;
+  outline: none;
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    #a8ce99 var(--progress),
+    rgba(225, 239, 221, 0.2) var(--progress)
+  );
+  cursor: pointer;
+}
+
+.progressContainer input::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  appearance: none;
+  background: #bce0ae;
+}
+
+.progressContainer input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #bce0ae;
+}
+
+.playerRight {
+  display: flex;
+  justify-content: flex-end;
+  color: #a9c2a7;
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .audioPlayer {
+    left: 205px;
+    grid-template-columns: minmax(130px, 1fr) minmax(240px, 1.5fr);
+    gap: 16px;
+    padding: 12px 18px;
+  }
+
+  .playerRight {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .audioPlayer {
+    left: 76px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .trackInformation {
+    justify-content: center;
+  }
+
+  .cover {
+    width: 38px;
+    height: 38px;
+  }
+
+  .trackText h3 {
+    max-width: 190px;
+  }
+
+  .playerControls {
+    gap: 7px;
+  }
+
+  .controlButtons {
+    gap: 18px;
+  }
+
+  .controlButtons .playButton {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controlButtons button {
+    transition: none;
+  }
+}

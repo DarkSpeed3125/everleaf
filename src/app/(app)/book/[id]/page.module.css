@@ -1,0 +1,354 @@
+
+.detailsPage {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 40px 45px 70px;
+    color: #26372b;
+}
+
+/* Book overview */
+
+.bookOverview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 55px;
+    align-items: start;
+    margin-bottom: 45px;
+}
+
+.bookInformation {
+    min-width: 0;
+}
+
+.titleRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.titleRow h1 {
+    margin: 0;
+    color: #e7ffc6;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+.premiumBadge {
+    padding: 5px 11px;
+    color: #fff;
+    background: linear-gradient(135deg, #8263bd, #57418c);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.author {
+    margin: 0 0 14px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+.subtitle {
+    margin: 0 0 20px;
+    padding-bottom: 18px;
+    color: #f1f7ec;
+    border-bottom: 1px solid rgba(226, 242, 220, 0.3);
+    font-size: 19px;
+    line-height: 1.5;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+/* Book statistics */
+
+.bookStats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(226, 242, 220, 0.3);
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.stat svg {
+    flex-shrink: 0;
+    color: #d8f5bd;
+}
+
+/* Action buttons */
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.primaryButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 145px;
+    padding: 14px 22px;
+    border: 1px solid rgba(220, 245, 209, 0.35);
+    border-radius: 9px;
+    background: linear-gradient(135deg, #315d3d, #21462e);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    transition:
+        transform 180ms ease,
+        background 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.primaryButton:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #41774d, #2e5939);
+    box-shadow: 0 7px 16px rgba(0, 0, 0, 0.22);
+}
+
+.libraryButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 23px;
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: #d8f5bd;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 650;
+    cursor: pointer;
+    transition:
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+.libraryButton:hover {
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+/* Book cover */
+
+.coverWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 5px;
+}
+
+.cover {
+    display: block;
+    width: 100%;
+    max-width: 270px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.3));
+}
+
+/* Description and author sections */
+
+.descriptionSection,
+.authorSection {
+    max-width: 850px;
+    margin-bottom: 35px;
+}
+
+.descriptionSection h2,
+.authorSection h2 {
+    margin: 0 0 17px;
+    color: #e7ffc6;
+    font-size: 21px;
+    font-weight: 750;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.tag {
+    padding: 11px 16px;
+    border: 1px solid rgba(174, 214, 163, 0.5);
+    border-radius: 7px;
+    background: rgba(224, 242, 216, 0.95);
+    color: #34563a;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.description {
+    margin: 0;
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.75;
+    white-space: pre-line;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Loading skeleton */
+
+.skeleton {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 55px;
+    align-items: start;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeletonContent {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 15px;
+}
+
+.skeletonTitle,
+.skeletonLine,
+.skeletonCover {
+    border-radius: 8px;
+    background: rgba(220, 235, 216, 0.7);
+}
+
+.skeletonTitle {
+    width: 70%;
+    height: 38px;
+}
+
+.skeletonLine {
+    width: 85%;
+    height: 20px;
+}
+
+.skeletonCover {
+    width: 100%;
+    height: 390px;
+}
+
+.errorMessage {
+    padding: 20px;
+    color: #8b3030;
+    background: rgba(255, 245, 241, 0.96);
+    border-radius: 10px;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    .detailsPage {
+        padding: 30px 28px 55px;
+    }
+
+    .bookOverview,
+    .skeleton {
+        grid-template-columns: minmax(0, 1fr) 220px;
+        gap: 30px;
+    }
+
+    .titleRow h1 {
+        font-size: 29px;
+    }
+
+    .cover {
+        max-width: 220px;
+    }
+}
+
+@media (max-width: 650px) {
+    .detailsPage {
+        padding: 25px 18px 45px;
+    }
+
+    .bookOverview,
+    .skeleton {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 25px;
+    }
+
+    .coverWrapper {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .cover {
+        max-width: 175px;
+    }
+
+    .titleRow h1 {
+        font-size: 27px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .bookStats {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px 10px;
+    }
+
+    .actions {
+        gap: 10px;
+    }
+
+    .primaryButton {
+        flex: 1;
+        min-width: 0;
+        padding: 13px 15px;
+    }
+
+    .skeletonCover {
+        width: 175px;
+        height: 235px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton {
+        animation: none;
+    }
+
+    .primaryButton,
+    .libraryButton {
+        transition: none;
+    }
+}

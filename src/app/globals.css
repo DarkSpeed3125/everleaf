@@ -47,3 +47,18 @@ a {
     color-scheme: dark;
   }
 }
+
+.bookMetadata {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #7e8980;
+  font-size: 13px;
+}
+
+.bookMetadata span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}

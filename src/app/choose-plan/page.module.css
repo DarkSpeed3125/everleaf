@@ -1,0 +1,325 @@
+
+.choosePlanPage {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    color: #f4f5e9;
+    background: #07150f;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+    padding: 65px 24px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Heading */
+
+.heading {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #d0df9b;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.heading h1 {
+    margin: 0;
+    color: #f5f6e9;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    text-shadow: 0 3px 20px rgba(0, 0, 0, 0.55);
+}
+
+.heading p {
+    max-width: 520px;
+    margin: 14px auto 0;
+    color: #d0d9c5;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+/* Plan cards */
+
+.plans {
+    width: 100%;
+    max-width: 490px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+}
+
+.planCard {
+    position: relative;
+    width: 100%;
+    padding: 30px 34px;
+    border: 1px solid rgba(208, 226, 175, 0.25);
+    border-radius: 18px;
+    background: rgba(7, 25, 17, 0.83);
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.planCard:hover {
+    transform: translateY(-4px);
+    border-color: rgba(208, 226, 175, 0.55);
+    background: rgba(9, 31, 21, 0.91);
+}
+
+.planCard h2 {
+    margin: 0;
+    color: #edf3df;
+    font-size: 1.65rem;
+    font-weight: 650;
+}
+
+.planDescription {
+    margin: 9px 0 20px;
+    color: #bac9b6;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Featured annual plan */
+
+.featured {
+    border-color: rgba(220, 202, 126, 0.65);
+    background: rgba(24, 37, 21, 0.9);
+    box-shadow:
+        0 0 35px rgba(198, 190, 105, 0.13),
+        0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.featured:hover {
+    border-color: rgba(239, 220, 144, 0.9);
+}
+
+.planBadge {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 6px 11px;
+    border-radius: 30px;
+    background: rgba(212, 192, 110, 0.15);
+    color: #e5d18b;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+/* Pricing */
+
+.price {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    margin-bottom: 4px;
+    color: #f4f3df;
+}
+
+.currency {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.amount {
+    font-size: 2.65rem;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.interval {
+    margin-left: 4px;
+    color: #bac9b6;
+    font-size: 0.9rem;
+}
+
+.priceNote {
+    margin: 0 0 22px;
+    color: #c9d49f;
+    font-size: 0.83rem;
+}
+
+/* Features */
+
+.features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 27px;
+    padding: 0;
+    list-style: none;
+}
+
+.features li {
+    position: relative;
+    padding-left: 25px;
+    color: #e0e8d9;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #c7df91;
+    font-weight: 700;
+}
+
+/* Buttons */
+
+.primaryButton,
+.secondaryButton,
+.basicButton {
+    width: 100%;
+    min-height: 49px;
+    border-radius: 9px;
+    font-size: 0.91rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.primaryButton:hover,
+.secondaryButton:hover,
+.basicButton:hover {
+    transform: translateY(-2px);
+}
+
+.primaryButton {
+    border: 1px solid #e0d18c;
+    background: linear-gradient(135deg, #d7c47d, #b8a65f);
+    color: #182315;
+}
+
+.primaryButton:hover {
+    background: linear-gradient(135deg, #e6d99d, #cbb976);
+}
+
+.secondaryButton {
+    border: 1px solid rgba(197, 221, 145, 0.7);
+    background: rgba(118, 151, 77, 0.2);
+    color: #e7f0d7;
+}
+
+.secondaryButton:hover {
+    background: rgba(118, 151, 77, 0.38);
+}
+
+.basicButton {
+    border: 1px solid rgba(190, 210, 181, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: #dce6d8;
+}
+
+.basicButton:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled,
+.basicButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+}
+
+/* Basic plan */
+
+.basicCard {
+    background: rgba(7, 22, 16, 0.88);
+}
+
+/* Error and footer */
+
+.errorMessage {
+    max-width: 490px;
+    margin: 20px 0 0;
+    color: #ffaaa0;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.footer {
+    width: 100%;
+    margin-top: 32px;
+    text-align: center;
+}
+
+.footer p {
+    color: #c2d0bd;
+    font-size: 0.8rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .content {
+        padding: 45px 16px 28px;
+    }
+
+    .heading {
+        margin-bottom: 28px;
+    }
+
+    .heading p {
+        font-size: 0.9rem;
+    }
+
+    .plans {
+        max-width: 430px;
+        gap: 17px;
+    }
+
+    .planCard {
+        padding: 25px 23px;
+    }
+
+    .planCard h2 {
+        font-size: 1.45rem;
+    }
+
+    .amount {
+        font-size: 2.35rem;
+    }
+
+    .features li {
+        font-size: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .planCard,
+    .primaryButton,
+    .secondaryButton,
+    .basicButton {
+        transition: none;
+    }
+}

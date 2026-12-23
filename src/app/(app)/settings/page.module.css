@@ -1,0 +1,97 @@
+
+.settingsPage {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 38px 60px;
+    color: #26372b;
+}
+
+.heading {
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    margin: 0 0 8px;
+    color: #e7ffc6;
+    font-size: 36px;
+    font-weight: 800;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.heading p {
+    margin: 0;
+    color: #fff;
+    font-size: 16px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+.settingsSection {
+    margin-bottom: 28px;
+    padding: 25px;
+    background: rgba(239, 248, 232, 0.96);
+    border: 1px solid rgba(170, 210, 160, 0.65);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+}
+
+.settingsSection h2 {
+    margin: 0 0 22px;
+    color: #294b32;
+    font-size: 21px;
+}
+
+.infoRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(65, 105, 70, 0.18);
+}
+
+.infoRow:last-of-type {
+    border-bottom: none;
+}
+
+.infoRow span {
+    color: #526653;
+    font-size: 15px;
+}
+
+.infoRow strong {
+    color: #26372b;
+    font-size: 15px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.subscriptionNote {
+    margin: 12px 0 0;
+    color: #647665;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .settingsPage {
+        padding: 25px 18px 45px;
+    }
+
+    .heading h1 {
+        font-size: 29px;
+    }
+
+    .settingsSection {
+        padding: 20px;
+    }
+
+    .infoRow {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .infoRow strong {
+        text-align: left;
+    }
+}

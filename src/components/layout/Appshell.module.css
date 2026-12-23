@@ -1,0 +1,43 @@
+
+.appShell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.mainArea {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  margin-left: 240px;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 36px 42px 60px;
+}
+
+@media (max-width: 900px) {
+  .mainArea {
+    margin-left: 205px;
+  }
+
+  .content {
+    padding: 30px 28px 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mainArea {
+    margin-left: 76px;
+  }
+
+  .content {
+    padding: 24px 16px 40px;
+  }
+}

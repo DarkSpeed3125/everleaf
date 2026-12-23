@@ -1,0 +1,179 @@
+
+.playerPage {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 12px 20px 150px;
+  color: #f5f8f2;
+}
+
+.readingContent {
+  max-width: 790px;
+  margin: 0 auto;
+}
+
+.bookHeader {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 0 34px;
+  border-bottom: 1px solid rgba(221, 239, 220, 0.18);
+}
+
+.bookCover {
+  flex-shrink: 0;
+  width: 110px;
+  height: 155px;
+  overflow: hidden;
+  border-radius: 9px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+
+.bookCover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bookInformation {
+  min-width: 0;
+}
+
+.eyebrow,
+.summaryHeading span {
+  color: #b6d9a9;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 2px;
+}
+
+.bookInformation h1 {
+  margin: 10px 0 7px;
+  color: #efffdf;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+}
+
+.bookInformation p {
+  margin: 0;
+  color: #d2e1d0;
+  font-size: 16px;
+}
+
+.duration {
+  display: inline-block;
+  margin-top: 13px;
+  color: #b4c8b4;
+  font-size: 13px;
+}
+
+.summaryHeading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 35px 0 24px;
+}
+
+.summaryHeading div {
+  flex: 1;
+  height: 1px;
+  background: rgba(221, 239, 220, 0.2);
+}
+
+.summary {
+  color: #ffffff;
+  line-height: 1.95;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  transition: font-size 180ms ease;
+}
+
+.errorMessage {
+  padding: 40px 0;
+  color: #f5d4d4;
+  text-align: center;
+}
+
+.skeletonTitle,
+.skeletonAuthor,
+.skeletonText div {
+  background: rgba(220, 237, 218, 0.15);
+  border-radius: 7px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeletonTitle {
+  width: 55%;
+  height: 35px;
+  margin: 20px 0 14px;
+}
+
+.skeletonAuthor {
+  width: 25%;
+  height: 17px;
+  margin-bottom: 45px;
+}
+
+.skeletonText {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.skeletonText div {
+  width: 100%;
+  height: 17px;
+}
+
+.skeletonText div:nth-child(even) {
+  width: 85%;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 650px) {
+  .playerPage {
+    padding: 4px 0 160px;
+  }
+
+  .bookHeader {
+    gap: 18px;
+    padding-top: 16px;
+  }
+
+  .bookCover {
+    width: 85px;
+    height: 120px;
+  }
+
+  .bookInformation h1 {
+    font-size: 23px;
+  }
+
+  .bookInformation p {
+    font-size: 14px;
+  }
+
+  .summary {
+    line-height: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary {
+    transition: none;
+  }
+
+  .skeletonTitle,
+  .skeletonAuthor,
+  .skeletonText div {
+    animation: none;
+  }
+}

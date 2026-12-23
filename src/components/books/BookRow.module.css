@@ -1,0 +1,30 @@
+
+.bookRow {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #c5d3c5 transparent;
+}
+
+.bookRow > * {
+  flex: 0 0 190px;
+}
+
+.bookRow::-webkit-scrollbar {
+  height: 5px;
+}
+
+.bookRow::-webkit-scrollbar-thumb {
+  background: #c5d3c5;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .bookRow > * {
+    flex-basis: 155px;
+  }
+}

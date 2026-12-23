@@ -1,0 +1,130 @@
+
+.bookCard {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    color: #263b2c;
+}
+
+.coverWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 175px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.cover {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.08));
+}
+
+.bookInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.title {
+    margin: 0;
+    color: #263b2c;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.author {
+    margin: 0;
+    color: #526657;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: #39483d;
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.rowCard {
+    width: 100%;
+    padding: 0;
+    border-radius: 8px;
+    transition:
+        background 180ms ease,
+        transform 180ms ease;
+}
+
+.rowCard:hover {
+    background: transparent;
+    transform: translateY(-2px);
+}
+
+.rowCard .coverWrapper {
+    height: 175px;
+    margin-bottom: 12px;
+}
+
+.searchCard {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(54, 83, 62, 0.1);
+}
+
+.searchCard .coverWrapper {
+    flex-shrink: 0;
+    width: 85px;
+    height: 105px;
+    margin: 0;
+}
+
+.searchCard .cover {
+    max-width: 100%;
+    height: 100%;
+}
+
+.searchCard .bookInfo {
+    flex: 1;
+    gap: 7px;
+}
+
+.searchCard .title {
+    font-size: 15px;
+}
+
+.searchCard .author {
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .rowCard .coverWrapper {
+        height: 145px;
+    }
+
+    .searchCard {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .searchCard .coverWrapper {
+        width: 68px;
+        height: 90px;
+    }
+}

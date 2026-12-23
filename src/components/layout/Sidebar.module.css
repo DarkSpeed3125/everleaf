@@ -1,0 +1,211 @@
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  height: 100vh;
+  background: #f5f7f2;
+  border-right: 1px solid rgba(54, 83, 62, 0.1);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 82px;
+  padding: 0 24px;
+  text-decoration: none;
+}
+
+.logo img {
+  display: block;
+  width: 165px;
+  height: auto;
+  object-fit: contain;
+}
+
+.navigation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 0 24px;
+}
+
+.navGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.navItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 22px;
+  border: none;
+  background: transparent;
+  color: #465b4a;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.navItem:hover:not(.disabled) {
+  background: rgba(110, 145, 112, 0.1);
+  color: #315a3d;
+}
+
+.navItem.active {
+  background: rgba(110, 145, 112, 0.13);
+  color: #315a3d;
+  font-weight: 650;
+}
+
+.navItem.active::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: #719b78;
+  content: "";
+}
+
+.navItem.disabled {
+  color: #9ba69b;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.bottomGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.readingControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 10px;
+}
+
+.readingButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  padding: 8px 2px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #465b4a;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.readingButton:nth-child(2) {
+  font-size: 18px;
+}
+
+.readingButton:nth-child(3) {
+  font-size: 21px;
+}
+
+.readingButton:nth-child(4) {
+  font-size: 24px;
+}
+
+.readingButton:hover {
+  color: #315a3d;
+  transform: translateY(-2px);
+}
+
+.readingButton.readingActive {
+  border-bottom-color: #719b78;
+  color: #315a3d;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 205px;
+  }
+
+  .logo {
+    padding: 0 18px;
+  }
+
+  .logo img {
+    width: 150px;
+  }
+
+  .navItem {
+    padding: 0 18px;
+    gap: 11px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    width: 76px;
+  }
+
+  .logo {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+  }
+
+  .navItem {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .navItem span {
+    display: none;
+  }
+
+  .navItem svg {
+    flex-shrink: 0;
+  }
+
+  .readingControls {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .readingButton {
+    flex: none;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navItem {
+    transition: none;
+  }
+}
