@@ -9,7 +9,6 @@ import { getUserLibrary, type LibraryEntry } from "@/lib/books/libraryApi";
 import type { Book } from "@/lib/books/bookTypes";
 import { useAppSelector } from "@/redux/hooks";
 import { useAuthModal } from "@/components/auth/AuthModalProvider";
-const subscription = useAppSelector((state) => state.subscription);
 
 import styles from "./page.module.css";
 
@@ -23,6 +22,7 @@ export default function LibraryPage() {
     const router = useRouter();
     const user = useAppSelector((state) => state.auth.user);
     const { openAuthModal } = useAuthModal();
+    const subscription = useAppSelector((state) => state.subscription);
     
     const [library, setLibrary] = useState<LibraryBook[]>([]);
     const [activeTab, setActiveTab] = useState<LibraryTab>("saved");
