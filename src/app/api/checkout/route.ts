@@ -48,7 +48,16 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // 3. Select the server-side Stripe Price ID.
+        // 3. Validate the application URL.
+        const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+
+        if (!appUrl || !appUrl.startsWith("https://")) {
+            throw new Error(
+                "NEXT_PUBLIC_APP_URL must be a valid HTTPS URL."
+            );
+        }
+
+        // 4. Select the server-side Stripe Price ID.
         const priceId =
             billingInterval === "monthly"
                 ? process.env.STRIPE_PREMIUM_MONTHLY_PRICE_ID
@@ -58,7 +67,7 @@ export async function POST(request: NextRequest) {
             throw new Error("Missing Stripe Price ID.");
         }
 
-        // 4. Find or create the user's Stripe customer.
+        // 5. Find or create the user's Stripe customer.
         const billingRef = adminDb
             .collection("users")
             .doc(uid)
@@ -102,7 +111,7 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // 5. Reserve the user's one-time free trial.
+        // 6. Reserve the user's one-time free trial.
         if (wantsTrial) {
             const now = Date.now();
 
@@ -137,7 +146,7 @@ export async function POST(request: NextRequest) {
             });
         }
 
-        // 6. Create the Stripe Checkout session.
+        // 7. Create the Stripe Checkout session.
         const session = await stripe.checkout.sessions.create({
             mode: "subscription",
             customer: customerId,
@@ -163,12 +172,12 @@ export async function POST(request: NextRequest) {
                 startTrial: String(wantsTrial),
             },
             success_url:
-                `${process.env.NEXT_PUBLIC_APP_URL}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+                `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url:
-                `${process.env.NEXT_PUBLIC_APP_URL}/choose-plan`,
+                `${appUrl}/choose-plan`,
         });
 
-        // 7. Save the Checkout session ID for trial reservation tracking.
+        // 8. Save the Checkout session ID for trial reservation tracking.
         if (wantsTrial) {
             await billingRef.set(
                 {
