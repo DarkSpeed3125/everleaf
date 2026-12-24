@@ -9,6 +9,7 @@ import { getUserLibrary, type LibraryEntry } from "@/lib/books/libraryApi";
 import type { Book } from "@/lib/books/bookTypes";
 import { useAppSelector } from "@/redux/hooks";
 import { useAuthModal } from "@/components/auth/AuthModalProvider";
+const subscription = useAppSelector((state) => state.subscription);
 
 import styles from "./page.module.css";
 
@@ -79,8 +80,14 @@ export default function LibraryPage() {
 
     const finishedBooks = useMemo(() => library.filter((entry) => entry.isFinished), [library]);
     const displayedBooks = activeTab === "saved" ? library : finishedBooks;
-    const handleBookClick = (bookId: string) => {
-        router.push(`/player/${bookId}`);
+
+    const handleBookClick = (entry: LibraryBook) => {
+        if (entry.book.subscriptionRequired && subscription.plan === "basic") {
+            router.push("/choose-plan");
+            return;
+        } 
+
+        router.push(`/player/${entry.bookId}`);
     };
 
     if (!user) {
@@ -153,7 +160,7 @@ export default function LibraryPage() {
                         const progress = entry.duration > 0 ? Math.min(100, Math.max(0, (entry.progress / entry.duration) * 100)) : 0;
 
                         return(
-                            <button key={entry.bookId} className={styles.bookCard} onClick={() => handleBookClick(entry.bookId)}>
+                            <button key={entry.bookId} className={styles.bookCard} onClick={() => handleBookClick(entry)}>
                                 <div className={styles.coverWrapper}>
                                     <Image src={entry.book.imageLink} alt={`${entry.book.title} book cover`} fill unoptimized sizes="(max-width: 600px) 45vw, (max-width: 1000px) 25vw, 180px" className={styles.cover} />
                                 </div>
